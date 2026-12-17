@@ -46,7 +46,8 @@ export async function onRequest({ request }) {
     if (value) upstreamHeaders.set(header, value);
   }
 
-  const upstreamUrl = RELEASE_BASE + encodeURIComponent(name);
+  const releaseName = name.replace(/[ ()]/g, ".");
+  const upstreamUrl = RELEASE_BASE + encodeURIComponent(releaseName);
   const upstream = await fetch(upstreamUrl, {
     method: request.method,
     headers: upstreamHeaders,
