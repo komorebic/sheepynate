@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1761c6">
+  <title>CS 1.6 — nathanlee</title>
+  <style>
+    :root { color-scheme: light; font-family: Tahoma, Verdana, Arial, sans-serif; color: #17243a; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; background: #dce8f6; padding: 18px; }
+    .window { max-width: 760px; margin: 4vh auto; border: 1px solid #0b3b88; background: #f5f8fc; box-shadow: 0 12px 32px rgba(8, 34, 70, .25); }
+    .titlebar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; background: #1761c6; color: #fff; font-weight: 700; }
+    .titlebar a { color: #fff; font-weight: 400; text-decoration: underline; }
+    main { padding: 20px; }
+    h1 { margin: 0 0 12px; font-size: 22px; }
+    p { margin: 0 0 14px; line-height: 1.55; }
+    .notice { padding: 12px 14px; border: 1px solid #bd9a35; background: #fff8da; }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 18px; }
+    .button { display: inline-block; padding: 9px 14px; border: 1px solid #1453a5; background: #1761c6; color: white; text-decoration: none; font-weight: 700; }
+    .source { color: #174f98; }
+    @media (max-width: 520px) { body { padding: 8px; } .window { margin: 2vh auto; } main { padding: 15px; } }
+  </style>
+</head>
+<body>
+  <div class="window">
+    <header class="titlebar"><span>CS 1.6</span><a href="../../index.html">Back to desktop</a></header>
+    <main>
+      <h1>Counter-Strike 1.6</h1>
+      <p class="notice">The user-approved Global-Strike browser client is included. Its configured game archive endpoint, <code>/cs16/gamefiles.zip</code>, currently returns HTTP 404, so matches will not start until a working game archive/backend is available.</p>
+      <div class="actions">
+        <a class="button" href="./client.html">Open browser client anyway</a>
+        <a class="source" href="https://github.com/woahhcrackers/Global-Strike" target="_blank" rel="noopener noreferrer">Source repository</a>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

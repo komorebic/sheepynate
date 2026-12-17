@@ -1,0 +1,16 @@
+# Large KSP WebGL payloads are stored as public GitHub Release assets.
+games/ksp/Build/Build/Build.data
+games/ksp/Build/Build/Build.wasm
+games/ksp/Build/StreamingAssets/ksp/core.000.pack
+games/ksp/Build/StreamingAssets/ksp/core.001.pack
+
+# Deltatraveler split game payloads are stored as public GitHub Release assets.
+games/deltarune/Build/*.part*
+
+# Hollow Knight Silksong streaming assets are stored as public GitHub Release assets.
+games/hollow-knight-silksong/StreamingAssets/
+
+# Untitled Goose Game split payloads are stored as public GitHub Release assets.
+games/untitled-goose-game/Build/*.part*
+
+dist/

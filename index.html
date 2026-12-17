@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1761c6">
+  <title>nathanlee — Desktop</title>
+  <style>
+    :root { font-family: Tahoma, Verdana, Arial, sans-serif; color: #fff; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; }
+    body { user-select: none; }
+    .desktop {
+      position: fixed; inset: 0 0 40px;
+      background-image: url("./wallpaper.jpg");
+      background-size: cover; background-position: center center;
+      background-repeat: no-repeat;
+    }
+    .desktop-files { display: grid; grid-auto-flow: column; grid-template-rows: repeat(3, minmax(82px, auto)); grid-auto-columns: 84px; align-items: start; gap: 10px 16px; padding: 14px 12px; width: max-content; }
+    .game-file {
+      width: 78px; min-height: 82px; padding: 5px 2px 4px; border: 1px solid transparent;
+      border-radius: 2px; display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
+      gap: 5px; cursor: default; outline: none;
+    }
+    .game-file:hover, .game-file.selected { background: rgba(46, 104, 187, .32); border-color: rgba(232, 242, 255, .62); }
+    .game-file:focus-visible { outline: 1px dotted #fff; outline-offset: -3px; }
+    .paper {
+      position: relative; display: block; width: 40px; height: 48px; flex: 0 0 auto;
+      background: #fff; border: 1px solid #6e7f98; border-radius: 1px;
+      box-shadow: 1px 2px 3px rgba(0,0,0,.25);
+      clip-path: polygon(0 0, 72% 0, 100% 24%, 100% 100%, 0 100%);
+    }
+    .paper::after { content: ""; position: absolute; top: 0; right: 0; width: 10px; height: 11px; background: #dbe8f8; border-left: 1px solid #9fb0c5; border-bottom: 1px solid #9fb0c5; }
+    .file-name { max-width: 76px; padding: 1px 3px; text-align: center; color: #fff; font-size: 12px; line-height: 15px; text-shadow: 1px 1px 2px #152941, -1px -1px 2px #152941, 1px -1px 2px #152941, -1px 1px 2px #152941; overflow-wrap: anywhere; }
+    .taskbar {
+      position: fixed; z-index: 2; left: 0; right: 0; bottom: 0; height: 40px;
+      display: flex; align-items: center; padding: 0 5px 0 0;
+      background: rgba(24, 92, 190, .84); backdrop-filter: blur(12px) saturate(1.2);
+      -webkit-backdrop-filter: blur(12px) saturate(1.2);
+      border-top: 1px solid rgba(194, 224, 255, .68);
+      box-shadow: 0 -2px 8px rgba(0, 28, 82, .25), inset 0 1px 0 rgba(255,255,255,.28);
+    }
+    .start-button {
+      height: 40px; min-width: 112px; display: flex; align-items: center; gap: 7px; padding: 0 18px 0 13px;
+      border: 0; border-radius: 0 13px 13px 0; color: #fff; font-weight: 700; font-style: italic; font-size: 15px;
+      text-shadow: 1px 1px 2px #225022;
+      background: linear-gradient(180deg, #56b54a 0%, #318a27 47%, #256d20 100%);
+      box-shadow: inset 0 1px 2px rgba(255,255,255,.55), 1px 0 2px rgba(0,0,0,.24);
+    }
+    .windows-mark { width: 17px; height: 17px; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 2px; transform: skewY(-9deg); }
+    .windows-mark i { background: #fff; display: block; box-shadow: 0 0 1px #134d12; }
+    .quick-launch { height: 28px; min-width: 38px; margin-left: 9px; padding: 0 9px; border-left: 1px solid rgba(6,54,126,.45); border-right: 1px solid rgba(200,228,255,.26); display: flex; align-items: center; color: rgba(255,255,255,.82); font-size: 12px; }
+    .task-space { flex: 1; }
+    .taskbar-credit { margin-right: 12px; color: rgba(255,255,255,.9); font-size: 11px; white-space: nowrap; text-shadow: 1px 1px 2px #124078; }
+    .tray { height: 32px; padding: 0 13px; display: flex; align-items: center; gap: 10px; color: #fff; font-size: 11px; background: rgba(18, 73, 155, .22); border-left: 1px solid rgba(218,237,255,.32); box-shadow: inset 1px 0 rgba(9,55,131,.22); }
+    .tray-icon { width: 13px; height: 13px; border: 1px solid rgba(255,255,255,.9); border-radius: 50%; position: relative; }
+    .tray-icon::after { content: ""; position: absolute; left: 3px; right: 3px; top: 5px; border-top: 1px solid #fff; }
+    @media (max-height: 500px) { .desktop-files { grid-template-rows: repeat(2, minmax(82px, auto)); max-height: calc(100vh - 54px); } }
+  </style>
+</head>
+<body>
+  <main class="desktop" aria-label="nathanlee desktop">
+    <section class="desktop-files" aria-label="Game files">
+      <div class="game-file" role="button" tabindex="0" data-game="Minecraft" data-href="games/minecraft/index.html" aria-label="Open Minecraft">
+        <span class="paper" aria-hidden="true"></span><span class="file-name">Minecraft</span>
+      </div>
+      <div class="game-file" role="button" tabindex="0" data-game="Deltarune" data-href="games/deltarune/index.html" aria-label="Open Deltarune">
+        <span class="paper" aria-hidden="true"></span><span class="file-name">Deltarune</span>
+      </div>
+      <div class="game-file" role="button" tabindex="0" data-game="Hollow Knight Silksong" data-href="games/hollow-knight-silksong/index.html" aria-label="Open Hollow Knight Silksong">
+        <span class="paper" aria-hidden="true"></span><span class="file-name">Hollow Knight Silksong</span>
+      </div>
+      <div class="game-file" role="button" tabindex="0" data-game="KSP" data-href="games/ksp/Build/index.html" aria-label="Open KSP">
+        <span class="paper" aria-hidden="true"></span><span class="file-name">KSP</span>
+      </div>
+      <div class="game-file" role="button" tabindex="0" data-game="Untitled Goose Game" data-href="games/untitled-goose-game/index.html" aria-label="Open Untitled Goose Game">
+        <span class="paper" aria-hidden="true"></span><span class="file-name">Untitled Goose Game</span>
+      </div>
+      <div class="game-file" role="button" tabindex="0" data-game="Ocarina of Time" data-href="games/ocarina-of-time/index.html" aria-label="Open Ocarina of Time">
+        <span class="paper" aria-hidden="true"></span><span class="file-name">Ocarina of Time</span>
+      </div>
+      <div class="game-file" role="button" tabindex="0" data-game="Geometry Dash" data-href="games/geometry-dash/index.html?sw=0" aria-label="Open Geometry Dash">
+        <span class="paper" aria-hidden="true"></span><span class="file-name">Geometry Dash</span>
+      </div>
+      <div class="game-file" role="button" tabindex="0" data-game="ADOFAI" data-href="games/adofai/index.html" aria-label="Open ADOFAI">
+        <span class="paper" aria-hidden="true"></span><span class="file-name">ADOFAI</span>
+      </div>
+      <div class="game-file" role="button" tabindex="0" data-game="Slime Rancher" data-href="games/slime-rancher/index.html" aria-label="Open Slime Rancher">
+        <span class="paper" aria-hidden="true"></span><span class="file-name">Slime Rancher</span>
+      </div>
+      <div class="game-file" role="button" tabindex="0" data-game="PEAK" data-href="games/peak/index.html" aria-label="Open PEAK">
+        <span class="paper" aria-hidden="true"></span><span class="file-name">PEAK</span>
+      </div>
+      <div class="game-file" role="button" tabindex="0" data-game="Boil Noodles at Night" data-href="games/boil-noodles-at-night/index.html" aria-label="Open Boil Noodles at Night">
+        <span class="paper" aria-hidden="true"></span><span class="file-name">Boil Noodles at Night</span>
+      </div>
+      <div class="game-file" role="button" tabindex="0" data-game="CS 1.6" data-href="games/cs16/index.html" aria-label="Open CS 1.6">
+        <span class="paper" aria-hidden="true"></span><span class="file-name">CS 1.6</span>
+      </div>
+    </section>
+  </main>
+  <footer class="taskbar" aria-hidden="true">
+    <div class="start-button"><span class="windows-mark"><i></i><i></i><i></i><i></i></span>start</div>
+    <div class="quick-launch">▧</div>
+    <div class="task-space"></div>
+    <span class="taskbar-credit">Made by Nathan Lee</span>
+    <div class="tray"><span class="tray-icon"></span><span>3:00 PM</span></div>
+  </footer>
+  <script>
+    (() => {
+      const files = [...document.querySelectorAll('.game-file')];
+      function openGame(file) {
+        if (file.dataset.href) window.location.assign(file.dataset.href);
+      }
+      files.forEach(file => {
+        file.addEventListener('click', () => {
+          files.forEach(item => item.classList.toggle('selected', item === file));
+          if (window.matchMedia('(pointer: coarse)').matches) openGame(file);
+        });
+        file.addEventListener('dblclick', () => openGame(file));
+        file.addEventListener('keydown', event => {
+          if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openGame(file); }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
