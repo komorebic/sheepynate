@@ -10,6 +10,18 @@
     * { box-sizing: border-box; }
     html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; }
     body { user-select: none; }
+    .passcode-gate { position: fixed; z-index: 10; inset: 0; display: flex; align-items: center; justify-content: center; padding: 20px; background: #1d5eb4; }
+    .passcode-gate[hidden] { display: none; }
+    .passcode-panel { width: min(420px, 100%); overflow: hidden; color: #202020; background: #f3f3f3; border: 1px solid #fff; box-shadow: 0 0 0 2px #174e9a, 0 12px 36px rgba(0,0,0,.35); }
+    .passcode-titlebar { padding: 10px 14px; color: #fff; background: #1761c6; font-weight: 700; }
+    .passcode-content { padding: 22px; }
+    .passcode-content h1 { margin: 0 0 8px; font-size: 22px; }
+    .passcode-content p { margin: 0 0 16px; color: #555; font-size: 13px; }
+    .passcode-content label { display: block; margin-bottom: 6px; font-size: 13px; }
+    .passcode-controls { display: flex; gap: 8px; }
+    .passcode-controls input { min-width: 0; flex: 1; padding: 9px 10px; border: 1px solid #7f9db9; font: inherit; user-select: text; }
+    .passcode-controls button { padding: 8px 16px; border: 1px solid #0c3976; color: #fff; background: #1761c6; font: inherit; font-weight: 700; cursor: pointer; }
+    .passcode-error { min-height: 18px; margin: 8px 0 0 !important; color: #a32020 !important; }
     .desktop {
       position: fixed; inset: 0 0 40px;
       background-image: url("./wallpaper.jpg");
@@ -59,7 +71,24 @@
   </style>
 </head>
 <body>
-  <main class="desktop" aria-label="nathanlee desktop">
+  <section class="passcode-gate" id="passcode-gate" role="dialog" aria-modal="true" aria-labelledby="passcode-title">
+    <div class="passcode-panel">
+      <div class="passcode-titlebar">nathanlee — Access</div>
+      <div class="passcode-content">
+        <h1 id="passcode-title">Enter passcode</h1>
+        <p>Enter the passcode to open the desktop.</p>
+        <form id="passcode-form">
+          <label for="site-passcode">Passcode</label>
+          <div class="passcode-controls">
+            <input id="site-passcode" type="password" inputmode="numeric" autocomplete="off" required autofocus>
+            <button type="submit">Enter</button>
+          </div>
+          <p class="passcode-error" id="passcode-error" role="alert" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+  <main class="desktop" aria-label="nathanlee desktop" aria-hidden="true">
     <section class="desktop-files" aria-label="Game files">
       <div class="game-file" role="button" tabindex="0" data-game="Minecraft" data-href="games/minecraft/index.html" aria-label="Open Minecraft">
         <span class="paper" aria-hidden="true"></span><span class="file-name">Minecraft</span>
@@ -94,8 +123,8 @@
       <div class="game-file" role="button" tabindex="0" data-game="Boil Noodles at Night" data-href="games/boil-noodles-at-night/index.html" aria-label="Open Boil Noodles at Night">
         <span class="paper" aria-hidden="true"></span><span class="file-name">Boil Noodles at Night</span>
       </div>
-      <div class="game-file" role="button" tabindex="0" data-game="CS 1.6" data-href="games/cs16/index.html" aria-label="Open CS 1.6">
-        <span class="paper" aria-hidden="true"></span><span class="file-name">CS 1.6</span>
+      <div class="game-file" role="button" tabindex="0" data-game="Aspen" data-href="games/aspen/index.html" aria-label="Open Aspen">
+        <span class="paper" aria-hidden="true"></span><span class="file-name">Aspen</span>
       </div>
     </section>
   </main>
@@ -106,6 +135,28 @@
     <span class="taskbar-credit">Made by Nathan Lee</span>
     <div class="tray"><span class="tray-icon"></span><span>3:00 PM</span></div>
   </footer>
+  <script>
+    (() => {
+      const acceptedPasscode = "3270";
+      const gate = document.getElementById("passcode-gate");
+      const form = document.getElementById("passcode-form");
+      const input = document.getElementById("site-passcode");
+      const error = document.getElementById("passcode-error");
+      form.addEventListener("submit", event => {
+        event.preventDefault();
+        if (input.value === acceptedPasscode) {
+          gate.hidden = true;
+          document.querySelector(".desktop").removeAttribute("aria-hidden");
+          input.value = "";
+          return;
+        }
+        error.textContent = "That passcode isn’t correct. Try again.";
+        input.value = "";
+        input.focus();
+      });
+      input.focus();
+    })();
+  </script>
   <script>
     (() => {
       const files = [...document.querySelectorAll('.game-file')];
