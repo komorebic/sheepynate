@@ -36,13 +36,12 @@
     }
     .game-file:hover, .game-file.selected { background: rgba(46, 104, 187, .32); border-color: rgba(232, 242, 255, .62); }
     .game-file:focus-visible { outline: 1px dotted #fff; outline-offset: -3px; }
-    .paper {
-      position: relative; display: block; width: 40px; height: 48px; flex: 0 0 auto;
-      background: #fff; border: 1px solid #6e7f98; border-radius: 1px;
-      box-shadow: 1px 2px 3px rgba(0,0,0,.25);
-      clip-path: polygon(0 0, 72% 0, 100% 24%, 100% 100%, 0 100%);
+    .game-icon {
+      display: block; width: 48px; height: 48px; flex: 0 0 auto; object-fit: cover;
+      border: 0; border-radius: 5px;
+      box-shadow: none;
     }
-    .paper::after { content: ""; position: absolute; top: 0; right: 0; width: 10px; height: 11px; background: #dbe8f8; border-left: 1px solid #9fb0c5; border-bottom: 1px solid #9fb0c5; }
+    .game-file[data-game="Deltarune"] .game-icon { border: 0; border-radius: 0; box-shadow: none; }
     .file-name { max-width: 76px; padding: 1px 3px; text-align: center; color: #fff; font-size: 12px; line-height: 15px; text-shadow: 1px 1px 2px #152941, -1px -1px 2px #152941, 1px -1px 2px #152941, -1px 1px 2px #152941; overflow-wrap: anywhere; }
     .taskbar {
       position: fixed; z-index: 2; left: 0; right: 0; bottom: 0; height: 40px;
@@ -91,37 +90,40 @@
   <main class="desktop" aria-label="nathanlee desktop" aria-hidden="true">
     <section class="desktop-files" aria-label="Game files">
       <div class="game-file" role="button" tabindex="0" data-game="Minecraft" data-href="games/minecraft/index.html" aria-label="Open Minecraft">
-        <span class="paper" aria-hidden="true"></span><span class="file-name">Minecraft</span>
+        <img class="game-icon" src="icons/minecraft.webp" alt="" aria-hidden="true"><span class="file-name">Minecraft</span>
       </div>
       <div class="game-file" role="button" tabindex="0" data-game="Deltarune" data-href="games/deltarune/index.html" aria-label="Open Deltarune">
-        <span class="paper" aria-hidden="true"></span><span class="file-name">Deltarune</span>
+        <img class="game-icon" src="icons/deltarune.webp" alt="" aria-hidden="true"><span class="file-name">Deltarune</span>
       </div>
       <div class="game-file" role="button" tabindex="0" data-game="Hollow Knight Silksong" data-href="games/hollow-knight-silksong/index.html" aria-label="Open Hollow Knight Silksong">
-        <span class="paper" aria-hidden="true"></span><span class="file-name">Hollow Knight Silksong</span>
+        <img class="game-icon" src="icons/hollow-knight-silksong.webp" alt="" aria-hidden="true"><span class="file-name">Hollow Knight Silksong</span>
       </div>
       <div class="game-file" role="button" tabindex="0" data-game="KSP" data-href="games/ksp/Build/index.html" aria-label="Open KSP">
-        <span class="paper" aria-hidden="true"></span><span class="file-name">KSP</span>
+        <img class="game-icon" src="icons/ksp.webp" alt="" aria-hidden="true"><span class="file-name">KSP</span>
       </div>
       <div class="game-file" role="button" tabindex="0" data-game="Untitled Goose Game" data-href="games/untitled-goose-game/index.html" aria-label="Open Untitled Goose Game">
-        <span class="paper" aria-hidden="true"></span><span class="file-name">Untitled Goose Game</span>
+        <img class="game-icon" src="icons/untitled-goose-game.webp" alt="" aria-hidden="true"><span class="file-name">Untitled Goose Game</span>
       </div>
       <div class="game-file" role="button" tabindex="0" data-game="Ocarina of Time" data-href="games/ocarina-of-time/index.html" aria-label="Open Ocarina of Time">
-        <span class="paper" aria-hidden="true"></span><span class="file-name">Ocarina of Time</span>
+        <img class="game-icon" src="icons/ocarina-of-time.webp" alt="" aria-hidden="true"><span class="file-name">Ocarina of Time</span>
       </div>
       <div class="game-file" role="button" tabindex="0" data-game="Geometry Dash" data-href="games/geometry-dash/index.html?sw=0" aria-label="Open Geometry Dash">
-        <span class="paper" aria-hidden="true"></span><span class="file-name">Geometry Dash</span>
+        <img class="game-icon" src="icons/geometry-dash.webp" alt="" aria-hidden="true"><span class="file-name">Geometry Dash</span>
       </div>
       <div class="game-file" role="button" tabindex="0" data-game="ADOFAI" data-href="games/adofai/index.html" aria-label="Open ADOFAI">
-        <span class="paper" aria-hidden="true"></span><span class="file-name">ADOFAI</span>
+        <img class="game-icon" src="icons/adofai.webp" alt="" aria-hidden="true"><span class="file-name">ADOFAI</span>
       </div>
       <div class="game-file" role="button" tabindex="0" data-game="Slime Rancher" data-href="games/slime-rancher/index.html" aria-label="Open Slime Rancher">
-        <span class="paper" aria-hidden="true"></span><span class="file-name">Slime Rancher</span>
+        <img class="game-icon" src="icons/slime-rancher.webp" alt="" aria-hidden="true"><span class="file-name">Slime Rancher</span>
       </div>
       <div class="game-file" role="button" tabindex="0" data-game="PEAK" data-href="games/peak/index.html" aria-label="Open PEAK">
-        <span class="paper" aria-hidden="true"></span><span class="file-name">PEAK</span>
+        <img class="game-icon" src="icons/peak.webp" alt="" aria-hidden="true"><span class="file-name">PEAK</span>
+      </div>
+      <div class="game-file" role="button" tabindex="0" data-game="Celeste" data-href="games/celeste/index.html" aria-label="Open Celeste">
+        <img class="game-icon" src="icons/celeste.webp" alt="" aria-hidden="true"><span class="file-name">Celeste</span>
       </div>
       <div class="game-file" role="button" tabindex="0" data-game="Boil Noodles at Night" data-href="games/boil-noodles-at-night/index.html" aria-label="Open Boil Noodles at Night">
-        <span class="paper" aria-hidden="true"></span><span class="file-name">Boil Noodles at Night</span>
+        <img class="game-icon" src="icons/boil-noodles-at-night.webp" alt="" aria-hidden="true"><span class="file-name">Boil Noodles at Night</span>
       </div>
     </section>
   </main>
